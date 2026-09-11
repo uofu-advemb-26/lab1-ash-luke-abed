@@ -14,6 +14,8 @@ LD?=$(PICO_TOOLCHAIN_PATH)/bin/arm-none-eabi-ld
 SRC=main.c second.c
 OBJS=$(patsubst %.c,%.o,$(SRC))
 
+.PHONY: clean all
+
 all: firmware.elf
 
 %.i: %.c

@@ -37,6 +37,6 @@ hello.txt: Makefile
 	$(AS) $< -o $@
 
 clean:
-	rm -f main.i hello.txt
+	rm -f hello.txt main.i main.s main.o second.i second.s second.o firmware.elf
 
 .PHONY: clean all

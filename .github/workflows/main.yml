@@ -51,4 +51,3 @@ jobs:
             test ! -f main.i
             test ! -f main.s
             test ! -f firmware.elf
-

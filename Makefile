@@ -1,8 +1,19 @@
 PICO_TOOLCHAIN_PATH?=~/.pico-sdk/toolchain/13_2_Rel1
 # CPP=$(PICO_TOOLCHAIN_PATH)/bin/arm-none-eabi-cpp
-CPP = arm-none-eabi-cpp
-CC = arm-none-eabi-gcc
-AS = arm-none-eabi-as
+CPP=arm-none-eabi-cpp
+CC=arm-none-eabi-gcc
+AS=arm-none-eabi-as
+LD=arm-none-eabi-ld
+SRC=main.c second.c
+OBJS=$(patsubst %.c,%.o,$(SRC))
+
+all: firmware.elf
+
+firmware.elf: $(OBJS)
+	$(LD) -o $@ $^
+
+all: firmware.elf
+
 
 hello.txt: Makefile
 	echo "Hello world!" > hello.txt
@@ -28,4 +39,4 @@ hello.txt: Makefile
 clean:
 	rm -f main.i hello.txt
 
-.PHONY: clean
+.PHONY: clean all

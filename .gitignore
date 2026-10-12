@@ -1,2 +1,8 @@
 hello.txt
 main.i
+main.s
+main.o
+second.i
+second.s
+second.o
+firmware.elf
